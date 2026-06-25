@@ -1,0 +1,20 @@
+{
+  "name": "sentinela-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sentinela DevSecOps — Frontend React 18 + Vite",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "react":     "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}

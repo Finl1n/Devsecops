@@ -1,0 +1,99 @@
+{
+  "name": "sentinela-vscode-extension",
+  "publisher": "sentinela-local",
+  "displayName": "Sentinela DevSecOps",
+  "description": "Extensao do VS Code que inicia o agent Sentinela com o workspace aberto e mostra o dashboard local.",
+  "version": "0.1.2",
+  "private": true,
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:sentinela.startAgent",
+    "onCommand:sentinela.stopAgent",
+    "onCommand:sentinela.restartAgent",
+    "onCommand:sentinela.openDashboard",
+    "onCommand:sentinela.showStatus",
+    "onCommand:sentinela.configureAgentFolder",
+    "onCommand:sentinela.signIn",
+    "onCommand:sentinela.signOut"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sentinela.startAgent",
+        "title": "Sentinela: Start Agent"
+      },
+      {
+        "command": "sentinela.stopAgent",
+        "title": "Sentinela: Stop Agent"
+      },
+      {
+        "command": "sentinela.restartAgent",
+        "title": "Sentinela: Restart Agent"
+      },
+      {
+        "command": "sentinela.openDashboard",
+        "title": "Sentinela: Open Dashboard"
+      },
+      {
+        "command": "sentinela.showStatus",
+        "title": "Sentinela: Show Status"
+      },
+      {
+        "command": "sentinela.configureAgentFolder",
+        "title": "Sentinela: Configure Agent Folder"
+      },
+      {
+        "command": "sentinela.signIn",
+        "title": "Sentinela: Sign In"
+      },
+      {
+        "command": "sentinela.signOut",
+        "title": "Sentinela: Sign Out"
+      }
+    ],
+    "configuration": {
+      "title": "Sentinela",
+      "properties": {
+        "sentinela.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inicia o agent automaticamente quando o VS Code abrir um workspace."
+        },
+        "sentinela.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:8080/api/v1",
+          "description": "URL base da API local do Sentinela."
+        },
+        "sentinela.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "Executavel Node.js usado para iniciar o agent."
+        },
+        "sentinela.agentPath": {
+          "type": "string",
+          "default": "",
+          "description": "Caminho opcional para a pasta do agent. Se vazio, a extensao procura um sentinela-agent-node ao lado do workspace."
+        },
+        "sentinela.environment": {
+          "type": "string",
+          "default": "DEVELOPMENT",
+          "description": "Ambiente reportado pelo agent ao registrar no backend."
+        },
+        "sentinela.logLevel": {
+          "type": "string",
+          "default": "info",
+          "description": "Nivel de log do agent."
+        },
+        "sentinela.bufferMaxSize": {
+          "type": "number",
+          "default": 500,
+          "description": "Tamanho maximo do buffer de reenvio do agent."
+        }
+      }
+    }
+  }
+}

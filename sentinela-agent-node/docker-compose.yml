@@ -1,0 +1,71 @@
+version: '3.9'
+
+services:
+  sentinela-api:
+    image: eclipse-temurin:17-jre-alpine
+    container_name: sentinela-api
+    working_dir: /app
+    command: ["java", "-jar", "/app/app.jar"]
+    restart: unless-stopped
+    environment:
+      SENTINELA_SESSION_TTL_SECONDS: "120"
+      SENTINELA_ALERT_RATE_WINDOW_MS: "1000"
+      SENTINELA_ALERT_RATE_MAX_REQUESTS: "20"
+    volumes:
+      - ../sentinela-server-Java/target/sentinela-server-java-1.0.0.jar:/app/app.jar:ro
+      - ./data:/app/data
+    ports:
+      - "8080:8080"
+    networks:
+      - sentinela-net
+
+  sentinela-frontend:
+    image: nginx:1.27-alpine
+    container_name: sentinela-frontend
+    restart: unless-stopped
+    depends_on:
+      - sentinela-api
+    volumes:
+      - ../sentinela-react/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "3000:80"
+    networks:
+      - sentinela-net
+
+  sentinela-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinela-agent
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      API_BASE_URL: http://sentinela-api:8080/api/v1
+      WATCH_PATHS: /monitored
+      WATCHDOG_ENABLED: "true"
+      WATCHDOG_INTERVAL_MS: "5000"
+      WATCHDOG_COOLDOWN_MS: "30000"
+      WATCHDOG_SYSTEM_WARN_PERCENT: "10"
+      WATCHDOG_SYSTEM_HIGH_PERCENT: "15"
+      WATCHDOG_SYSTEM_CRITICAL_PERCENT: "20"
+      WATCHDOG_PROCESS_WARN_MB: "50"
+      WATCHDOG_PROCESS_HIGH_MB: "80"
+      WATCHDOG_PROCESS_CRITICAL_MB: "120"
+    volumes:
+      - ../sentinela-samples:/monitored:ro
+      - ./data/agent:/app/data
+    depends_on:
+      - sentinela-api
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - sentinela-net
+
+networks:
+  sentinela-net:
+    driver: bridge

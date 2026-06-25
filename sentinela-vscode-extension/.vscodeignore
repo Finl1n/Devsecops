@@ -1,0 +1,14 @@
+.gitignore
+README.md
+*.log
+.sentinela-agent.state.json
+node_modules/
+dist/
+out/
+coverage/
+.m2repo/
+apache-maven-3.9.9/
+sentinela-react/node_modules/
+sentinela-react/dist/
+sentinela-server-Java/target/
+_agent_zip/

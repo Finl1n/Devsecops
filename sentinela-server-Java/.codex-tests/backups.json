@@ -1,0 +1,11 @@
+{
+  "codex.final" : {
+    "alert-demo-001" : {
+      "backupCreated" : true,
+      "backupPath" : "C:\\tmp\\alert-demo-001.bak",
+      "backupContent" : "demo-backup-content",
+      "savedAt" : "2026-05-20T11:13:49.1250207-03:00"
+    }
+  },
+  "codex.teste" : { }
+}
